@@ -65,7 +65,7 @@ DB_NAME=technical_test
 DB_PORT=3306
 
 JWT_SECRET=supersecret
-WEBHOOK_URL=http://localhost:4000/webhook
+WEBHOOK_URL=http://localhost:4000/webhook/purchase
 ```
 
 ### Run backend
@@ -271,4 +271,4 @@ http://localhost:5500/login.html
 
 ---
 
-**Project ini dibuat dengan struktur clean code, sederhana.**
+**Project ini dibuat dengan struktur clean code dan sederhana.**
