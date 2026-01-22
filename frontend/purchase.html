@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Purchase</title>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!--jQuery-->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- App & Navbar -->
+  <script src="assets/app.js"></script>
+  <script src="partials/navbar.js"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+  <div id="nav"></div>
+
+  <div class="bg-white p-6 rounded shadow">
+    <select id="supplier" class="border p-2 w-full mb-3"></select>
+
+    <div class="flex gap-2 mb-3">
+      <select id="item" class="border p-2 flex-1"></select>
+      <input id="qty" type="number" class="border p-2 w-24" placeholder="Qty" />
+      <button id="add" class="bg-blue-600 text-white px-4 rounded">Add</button>
+    </div>
+
+    <table class="w-full">
+      <tbody id="cart"></tbody>
+    </table>
+
+    <button id="submit" class="mt-4 bg-green-600 text-white px-6 py-2 rounded">
+      Submit Order
+    </button>
+  </div>
+
+  <script>
+    $(function () {
+      $("#nav").html(navbar("Create Purchase"));
+
+      let cart = [];
+
+      // load suppliers
+      api("GET", "/supplier", null, (res) => {
+        res.data.forEach((s) => {
+          $("#supplier").append(
+            `<option value="${s.ID}">${s.Name}</option>`
+          );
+        });
+      });
+      
+      // load items
+      api("GET", "/items", null, (res) => {
+        res.data.forEach((i) => {
+          $("#item").append(
+            `<option value="${i.ID}">${i.Name}</option>`
+          );
+        });
+      });
+
+      // add to cart
+      $("#add").click(() => {
+        cart.push({
+          item_id: +$("#item").val(),
+          qty: +$("#qty").val(),
+        });
+        render();
+      });
+
+      // event delegation remove
+      $(document).on("click", ".rm", function () {
+        cart.splice($(this).data("i"), 1);
+        render();
+      });
+
+      function render() {
+        $("#cart").html("");
+        cart.forEach((c, i) => {
+          $("#cart").append(`
+            <tr class="border-b">
+              <td>${c.item_id}</td>
+              <td>${c.qty}</td>
+              <td>
+                <button data-i="${i}" class="rm text-red-600">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          `);
+        });
+      }
+
+      // submit purchase
+      $("#submit").click(() => {
+        api(
+          "POST",
+          "/purchase",
+          {
+            supplier_id: +$("#supplier").val(),
+            items: cart,
+          },
+          (res) => {
+            location.href = `purchase-detail.html?id=${res.ID}`;
+          }
+        );
+      });
+    });
+  </script>
+</body>
+</html>

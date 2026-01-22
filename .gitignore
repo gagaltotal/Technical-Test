@@ -1,0 +1,58 @@
+# ======================
+# GLOBAL
+# ======================
+.DS_Store
+Thumbs.db
+*.log
+
+# ======================
+# ENV FILES
+# ======================
+backend/.env
+webhook-server/.env
+.env
+.env.local
+
+# ======================
+# GO (backend & webhook)
+# ======================
+backend/bin/
+backend/build/
+backend/dist/
+backend/vendor/
+backend/*.exe
+backend/*.out
+backend/*.test
+
+webhook-server/bin/
+webhook-server/build/
+webhook-server/dist/
+webhook-server/vendor/
+webhook-server/*.exe
+webhook-server/*.out
+webhook-server/*.test
+
+# Go workspace
+go.work
+go.work.sum
+
+# ======================
+# IDE
+# ======================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ======================
+# FRONTEND
+# ======================
+frontend/node_modules/
+frontend/.cache/
+frontend/.parcel-cache/
+
+# ======================
+# DATABASE DUMP
+# ======================
+*.sql
+*.dump

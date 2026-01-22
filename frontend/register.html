@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script src="assets/app.js"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white p-8 rounded shadow w-96">
+    <h2 class="text-2xl font-bold mb-6 text-center">Register User</h2>
+
+    <form id="registerForm" class="space-y-4">
+      <input id="username" class="w-full border p-2 rounded" placeholder="Username" required />
+      <input id="password" type="password" class="w-full border p-2 rounded" placeholder="Password" required />
+
+      <button class="w-full bg-green-600 text-white py-2 rounded">
+        Register
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <a href="login.html" class="text-blue-600 underline">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    $("#registerForm").submit(function(e){
+      e.preventDefault()
+
+      const data = {
+        username: $("#username").val(),
+        password: $("#password").val()
+      }
+
+      api("POST", "/register", data, (res) => {
+        Swal.fire({
+          title: "Success",
+          text: res.message || "Register berhasil",
+          icon: "success"
+        }).then(() => {
+          location.href = "login.html"
+        })
+      })
+    })
+  </script>
+
+</body>
+</html>

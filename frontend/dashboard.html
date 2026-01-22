@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- App & Navbar -->
+  <script src="assets/app.js"></script>
+  <script src="partials/navbar.js"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+  <div id="nav"></div>
+
+  <div class="bg-white shadow rounded overflow-hidden">
+    <table class="w-full text-left">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="p-3">Name</th>
+          <th class="p-3">Stock</th>
+          <th class="p-3">Price</th>
+        </tr>
+      </thead>
+      <tbody id="items"></tbody>
+    </table>
+  </div>
+
+  <div class="flex justify-between items-center mt-4">
+    <button id="prev" class="px-4 py-2 bg-gray-300 rounded disabled:opacity-50">
+      Prev
+    </button>
+
+    <span id="pageInfo" class="font-semibold text-gray-700"></span>
+
+    <button id="next" class="px-4 py-2 bg-gray-300 rounded disabled:opacity-50">
+      Next
+    </button>
+  </div>
+
+  <script>
+    $(function () {
+      $("#nav").html(navbar("Inventory"));
+
+      let page = 1;
+      const limit = 5;
+      let totalPage = 1;
+
+      function load() {
+        api("GET", `/items?page=${page}&limit=${limit}`, null, (res) => {
+          const { data, meta } = res;
+
+          totalPage = meta.total_page;
+
+          $("#items").html("");
+
+          data.forEach((i) => {
+            $("#items").append(`
+              <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">${i.Name}</td>
+                <td class="p-3">${i.Stock}</td>
+                <td class="p-3">Rp ${i.Price}</td>
+              </tr>
+            `);
+          });
+
+          $("#pageInfo").text(
+            `Page ${meta.page} of ${meta.total_page} | Total: ${meta.total_data} items`
+          );
+
+          // handle disable tombol
+          $("#prev").prop("disabled", page === 1);
+          $("#next").prop("disabled", page === totalPage);
+        });
+      }
+
+      $("#next").click(() => {
+        if (page < totalPage) {
+          page++;
+          load();
+        }
+      });
+
+      $("#prev").click(() => {
+        if (page > 1) {
+          page--;
+          load();
+        }
+      });
+
+      load();
+    });
+  </script>
+</body>
+</html>
